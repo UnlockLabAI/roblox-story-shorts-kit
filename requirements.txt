@@ -1,0 +1,8 @@
+# Python 3.11 packages used by the film tools.
+Pillow==13.0.0
+numpy==2.4.6
+soundfile==0.14.0
+kokoro-onnx==0.6.1
+espeakng-loader==0.2.4
+phonemizer==3.6.0
+faster-whisper==1.2.1
