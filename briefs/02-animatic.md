@@ -1,0 +1,14 @@
+# 02. Make the full-length preview with sound
+
+**To the studio worker.** Use the approved stills in `<APPROVED_STILLS_FOLDER>` for `<FILM_TITLE>`. Work in `<PLACE_NAME>`. The Studio place list may call an unpublished local place `Place1`. Its `file` must be `<PLACE_NAME>.rbxl`. Make the changes listed in `<CHANGES_BY_SHOT>`. The main action to inspect runs from `<ACTION_START_SECONDS>` to `<ACTION_END_SECONDS>`.
+
+1. Use the approved script, `work/voice/voice.wav` and `work/voice/words.json`. The voice is the clock. Check that each cut lands on the intended word. Split any angle longer than 2.5 seconds. Give every shot visible motion. Keep block characters and their shadows together in frame when showing height. Avoid foot close-ups.
+2. Rebuild the changed pictures. Check at least one still per changed angle. Look for hidden faces, labels that cover the action, arms through clothing and props that appear between cuts. Keep the screen awake. `capture.py` holds the display awake while it runs, so do not leave a separate awake helper running in the background. Check one screenshot before starting the batch.
+3. Capture the main action at **10 frames per second** first. Check that the build-up, the decisive action and its result all read. Then capture the full voice duration into `work/frames10` at 10 fps. Carry motion forward using real time in seconds.
+4. Mix the voice with quiet room tone or wind. Place effects on a word or visible event. Use generated sounds or sounds you have permission to use. Keep speech clear throughout. Use `tools/mix.py` to make `work/mix.wav`. Write the cue time and purpose of each effect in the local notes.
+5. Assemble `work/animatic.mp4` with the full mix, captions and any planned labels. The delivery rate is 30 fps. Each captured picture holds for three frames. Listen to the result with the picture. If you cannot listen, report that and ask the human to check the voice and effects.
+6. Run `tools/grid.py` on that MP4. Request 5 cells per second for the full film, one second per row and 12 seconds per sheet. Request 10 cells per second for the opening three seconds and for the main action. Put the three sets in separate folders. Read the rows left to right. At five cells per second, consecutive pictures are 0.2 seconds apart. At ten, they are 0.1 seconds apart.
+
+**Hand back** the preview, the three grid folders, voice duration, frame count and capture times. List each director note as fixed, partly fixed or still open. For each open issue give a time and a picture the director can inspect. Wait for the preview review before the 30 fps capture.
+
+**If capture fails**, allow 15 seconds per screenshot and stop after three consecutive failures. Record the last good frame, exact error text, display state, fix and elapsed time. Write scripts to files first. Keep the place local. Use the same tool limits as in the stills pass.
